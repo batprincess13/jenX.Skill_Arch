@@ -33,4 +33,4 @@ Contributions and reproducible issue reports are welcome. When reporting a failu
 
 ## Credits
 
-Jenx’s first version of Skill Architect was documented in November 2026.
+Jenx originally built and saved Skill Architect as a custom skill in her ChatGPT Library. Later enhancements were influenced by [Don’t Build Agents, Build Skills Instead](https://ai.engineer/talks/CEvIs9y1uog-agent-skills), a talk by Anthropic engineers Barry Zhang and Mahesh Murag, and by Jake Van Clief’s ICM Architect.
