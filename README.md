@@ -17,7 +17,7 @@ Skill Architect helps you create, audit, revise, test, and maintain reusable AI 
 
 ## Usage
 
-Place these three files together in a workspace accessible to your AI assistant. In a platform with compatible skill support, follow that platform’s skill installation procedure; otherwise, direct the assistant to read `SKILL.md` and its declared dependencies. Invoke the skill explicitly with `#skill archi`, `#skill_archi`, or `//skill architect`, followed by the requested design, audit, revision, or testing task.
+Skill Architect is designed for AI assistants that can read its instructions and use the tools a task requires. Place these three files together in a workspace accessible to your assistant. In a platform with compatible skill support, follow that platform’s skill installation procedure; otherwise, direct the assistant to read `SKILL.md` and its declared dependencies. Invoke the skill explicitly with `#skill archi`, `#skill_archi`, or `//skill architect`, followed by the requested design, audit, revision, or testing task.
 
 Example: `//skill architect Design a reusable skill for reviewing monthly operational reports.`
 

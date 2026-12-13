@@ -10,7 +10,7 @@ description: "Explicit invocation only: #skill archi, #skill_archi, or //skill a
 - This file routes execution. `OPERATING_MANUAL.md` governs the target Skill's objective, inputs, construction, processing, testing, and delivery. `USER_INTERFACE.md` governs interactions needed to satisfy those requirements; it cannot waive Operating Manual requirements.
 - Upon activation read the Operating Manual; load the applicable User Interface sections before making interaction or authorization decisions. For revision, inspect all affected requirements and dependencies; for a complete audit read all authoritative target instructions. If a file is unavailable, use supported retrieval routes; do not substitute recalled or generic guidance. Report the precise blocker if recovery fails.
 - Follow higher-priority platform/safety instructions, current user authorization, and the target Skill's protected objective. An existing Skill's objective is invariant; changing its purpose means proposing a distinct Skill, not silently revising it.
-- A Library file is a stored document, not proof of native automatic Skill installation or guaranteed triggering. Verify actual registration/installation separately when requested.
+- Verify native installation or automatic activation separately on the intended AI platform when requested. Use an explicit instruction to read the entry file in environments that support manual loading.
 
 ## Mandatory execution sequence
 1. **Reconstruct objective and scope:** Identify the actual user outcome, existing decisions, authoritative target files, protected behavior, authorization, and expected deliverables. Do not let the latest local issue redefine the task.
