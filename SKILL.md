@@ -1,6 +1,6 @@
 ---
 name: skill-architect
-description: "Explicit invocation only: #skill archi, #skill_archi, or //skill architect. Design, create, audit, revise, test, maintain, and deliver reusable Skills with proportionate, dependency-driven architecture optimized for reliable AI interpretation and completed execution. Do not activate from incidental discussions or general Skill requests without the explicit trigger."
+description: "Explicit invocation only: #skill archi, #skill_archi, or //skill architect. Build AI skills from scratch, diagnose and repair known failures, and audit existing skills and fix verified issues within the user’s authorization. Test, maintain, and deliver usable skills. Do not activate from incidental discussions or general Skill requests without the explicit trigger."
 ---
 
 # Skill Architect — Execution Controller

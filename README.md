@@ -5,7 +5,11 @@
 
 **License:** MIT
 
-Skill Architect helps you create, audit, revise, test, and maintain reusable AI skills. It defines what the skill should deliver, what information it needs, and how to verify the result.
+Skill Architect helps you build and maintain reusable AI skills from the first idea through testing and delivery.
+
+- **Build from scratch.** Define what the skill must deliver, write its instructions, and test them.
+- **Repair an existing skill.** Diagnose a known problem, fix the cause, and retest the affected behavior.
+- **Audit and fix an existing skill.** Review the skill against its intended purpose, find gaps or conflicts, and apply and verify fixes within the scope you authorize.
 
 **Auditor activation** tests a skill in a separate conversation. The auditor receives the skill’s entry point, the files it references, and a realistic task to see whether the instructions stand on their own.
 
@@ -19,7 +23,7 @@ Skill Architect separates routing, execution and verification, and user interact
 
 ## Usage
 
-Skill Architect is designed for AI assistants that can read its instructions and use the tools a task requires. Place these three files together in a workspace accessible to your assistant. In a platform with compatible skill support, follow that platform’s skill installation procedure; otherwise, direct the assistant to read `SKILL.md` and its declared dependencies. Invoke the skill explicitly with `#skill archi`, `#skill_archi`, or `//skill architect`, followed by the requested design, audit, revision, or testing task.
+Skill Architect is designed for AI assistants that can read its instructions and use the tools a task requires. Place these three files together in a workspace accessible to your assistant. In a platform with compatible skill support, follow that platform’s skill installation procedure; otherwise, direct the assistant to read `SKILL.md` and its declared dependencies. Invoke the skill explicitly with `#skill archi`, `#skill_archi`, or `//skill architect`, followed by the requested build, repair, audit, revision, or testing task.
 
 Example: `//skill architect Design a reusable skill for reviewing monthly operational reports.`
 

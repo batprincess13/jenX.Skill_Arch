@@ -3,7 +3,11 @@
 ## 1. Objective and success standard
 Build and maintain Skills that reliably fulfill **their own fixed intended objectives** through relevant evidence, correct methods, completed authorized actions, and verified outcomes. Design for the AI assistants and tools the skill is intended to run with. Use documented capabilities and observed behavior to address failure patterns, and use supported alternatives when needed. Do not optimize for document length, number of rules, quick responses, or superficial task closure.
 
-A successful Skill is accurate, executable, minimally ambiguous, context-efficient, and demonstrably capable of reaching its specified output under supported conditions. The Skill Architect Skill owns the full lifecycle: requirements, design, creation, authorized save, testing, correction, revision, maintenance, and delivery.
+A successful Skill is accurate, executable, minimally ambiguous, context-efficient, and demonstrably capable of reaching its specified output under supported conditions. Skill Architect covers the full lifecycle from requirements to maintenance and delivery. Choose the starting point based on the request.
+
+- **Build from scratch.** Establish the purpose, intended results, inputs, and boundaries. Write the complete skill and test it against representative tasks.
+- **Repair an existing skill.** Start with the reported failure. Diagnose its cause, fix it within scope, and retest the affected behavior.
+- **Audit and fix an existing skill.** Review the governing files and their dependencies against the intended purpose. Identify gaps, conflicts, and unsupported claims, then correct identified issues where authorized and verify the result.
 
 ## 2. Three-file architecture
 
@@ -65,6 +69,7 @@ Before release perform these checks, record evidence, correct failures, and rete
 - New Skill with complete requirements → build the selected components and defined tests, no questions.
 - New Skill with one material missing input → retrieve existing context, ask only for that missing decision, continue independent work.
 - Legacy Skill revision → preserve original objective/working functionality, make complete aligned revisions, test regressions.
+- Audit with authorized fixes → review the full requested scope, apply fixes for supported findings, and retest the affected behavior.
 - Correct rule exists but observed behavior failed → diagnose activation/retrieval/conflict/compliance, not automatically add rule.
 - User proposes a helpful extra feature outside scope → exclude unless separately authorized.
 - Source conflict or unsafe assumption → verify; block only dependent conclusion/action.
