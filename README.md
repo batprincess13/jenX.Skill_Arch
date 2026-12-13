@@ -28,3 +28,7 @@ The skill does not grant tool permissions, create automatic event hooks, or inde
 Entry metadata and local Markdown links have been checked. Behavioral validation is pending.
 
 Contributions and reproducible issue reports are welcome. When reporting a failure, include the platform, task, expected outcome, actual outcome, and relevant evidence, excluding sensitive information.
+
+## Credits
+
+Some design ideas came from [ICM Architect](https://github.com/RinDig/icm-architect), especially limiting what the assistant reads for a task and testing the instructions in a separate session.
