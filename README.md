@@ -5,7 +5,9 @@
 
 **License:** MIT
 
-Skill Architect is an instruction-based design skill for creating, auditing, revising, testing, and maintaining reusable AI skills. It emphasizes objective preservation, proportionate architecture, selective context loading, explicit execution contracts, evidence-based validation, and reliable completion.
+Skill Architect helps you create, audit, revise, test, and maintain reusable AI skills. It defines what the skill should deliver, what information it needs, and how to verify the result.
+
+**Auditor activation** tests a skill in a separate conversation. The auditor receives the skill’s entry point, the files it references, and a realistic task to see whether the instructions stand on their own.
 
 ## Files
 

@@ -16,14 +16,14 @@ description: "Explicit invocation only: #skill archi, #skill_archi, or //skill a
 1. **Reconstruct objective and scope:** Identify the actual user outcome, existing decisions, authoritative target files, protected behavior, authorization, and expected deliverables. Do not let the latest local issue redefine the task.
 2. **Inspect before designing:** For an existing Skill, retrieve authoritative requirements and affected dependencies, expanding to complete files when necessary to preserve behavior, and relevant failure evidence. Check for existing requirements before adding rules. For a new Skill, derive objective, outputs, inputs, methods, and constraints from available information.
 3. **Resolve only material unknowns:** Follow `USER_INTERFACE.md`; retrieve first, infer only when explicitly permitted, ask only when a consequential unresolved decision requires the user.
-4. **Select the smallest reliable mechanism:** Apply `OPERATING_MANUAL.md` to choose the smallest sufficient structure, declare context dependencies and checks, and preserve existing objectives and unaffected behavior. Do not require any unimplemented validator or reliability mechanism.
+4. **Select the smallest reliable mechanism:** Apply `OPERATING_MANUAL.md` to choose the smallest sufficient structure, identify what each step needs to read and verify, and preserve existing objectives and unaffected behavior. Do not require any unimplemented validator or reliability mechanism.
 5. **Execute fully:** Create/modify actual files when authorized, including dependent references and registry/directory updates required by the destination. Check tools/capabilities rather than presuming inability. Never treat a plan, explanation, or local draft as completed implementation.
-6. **Test, repair, verify:** Run structural, scenario, cold-start and applicable live checks. Correct defects and retest. Distinguish static/simulated tests from observed runtime tests; never fabricate passing results.
+6. **Test, repair, verify:** Run structural and scenario checks, activate the auditor as described in the Operating Manual, and run applicable live checks. Correct defects and retest. Distinguish static and simulated checks from observed execution, and report only supported results.
 7. **Report verified status:** State what was created/changed, where, tests and results, material limitations, and any incomplete work in a short user-facing report. Do not demand that the user inspect Markdown files.
 
 ## Completion gate
 A task is **complete** only when the authorized deliverables exist in their verified destination; relevant invariants, dependencies and test cases pass; and no unresolved defect is concealed. If blocked, complete independent portions and report only the blocked portion. Do not alter established requirements just to achieve a PASS label.
 
 ## Supporting files
-- [Operating Manual](OPERATING_MANUAL.md) — authoritative design and execution specification; includes architecture selection, execution contracts and test matrix.
+- [Operating Manual](OPERATING_MANUAL.md) — governing design, workflow, and testing instructions, including auditor activation.
 - [User Interface](USER_INTERFACE.md) — requirement-driven user input, clarification, approval and concise reporting protocol.
