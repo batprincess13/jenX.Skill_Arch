@@ -31,4 +31,4 @@ Contributions and reproducible issue reports are welcome. When reporting a failu
 
 ## Credits
 
-Skill Architect began as Jenx’s own skill for designing and auditing AI skills. Its first documented version dates to November 2026. A December revision drew on [ICM Architect](https://github.com/RinDig/icm-architect) to refine how the skill selects relevant files and tests instructions in a separate session.
+Jenx’s first version of Skill Architect was documented in November 2026. [ICM Architect](https://github.com/RinDig/icm-architect) influenced some enhancements in the December revision.
