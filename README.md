@@ -33,4 +33,4 @@ Contributions and reproducible issue reports are welcome. When reporting a failu
 
 ## Credits
 
-Jenx’s first version of Skill Architect was documented in November 2026. [ICM Architect](https://github.com/RinDig/icm-architect) influenced some enhancements in the December revision.
+Jenx’s first version of Skill Architect was documented in November 2026. ICM Architect influenced some enhancements in the December revision.
