@@ -9,7 +9,9 @@ Skill Architect helps you create, audit, revise, test, and maintain reusable AI 
 
 **Auditor activation** tests a skill in a separate conversation. The auditor receives the skill’s entry point, the files it references, and a realistic task to see whether the instructions stand on their own.
 
-## Files
+## Three-file architecture
+
+Skill Architect separates routing, execution and verification, and user interaction. A simple skill can cover all three responsibilities in one file.
 
 - [SKILL.md](SKILL.md) — entry point, activation, routing, and completion requirements.
 - [OPERATING_MANUAL.md](OPERATING_MANUAL.md) — functional design and validation specification.
