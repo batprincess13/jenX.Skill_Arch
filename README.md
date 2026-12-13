@@ -1,7 +1,8 @@
 # Skill Architect
 
 **Author:** Jenny Delumen-Buenaobra  
-**Status:** v2 beta — independent cold-start and live behavioral testing pending  
+**Status:** v2 beta
+
 **License:** MIT
 
 Skill Architect is an instruction-based design skill for creating, auditing, revising, testing, and maintaining reusable AI skills. It emphasizes objective preservation, proportionate architecture, selective context loading, explicit execution contracts, evidence-based validation, and reliable completion.
@@ -22,6 +23,6 @@ The skill does not grant tool permissions, create automatic event hooks, or inde
 
 ## Validation status
 
-The release package has been checked for valid entry metadata and resolvable local Markdown links. Independent cold-start and live behavioral testing have not yet been completed. Treat this as a beta, not a guarantee of execution reliability.
+Entry metadata and local Markdown links have been checked. Behavioral validation is pending.
 
 Contributions and reproducible issue reports are welcome. When reporting a failure, include the platform, task, expected outcome, actual outcome, and relevant evidence, excluding sensitive information.
