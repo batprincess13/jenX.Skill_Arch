@@ -31,7 +31,7 @@ The skill does not grant tool permissions, create automatic event hooks, or inde
 
 ## Validation status
 
-Entry metadata and local Markdown links have been checked. Representative build, repair, and audit-and-fix cases using synthetic inputs have been exercised with manual loading in ChatGPT Work. Claude and automatic activation remain unverified.
+Entry metadata and local Markdown links have been checked. Representative build, repair, and audit-and-fix cases using synthetic inputs have been exercised with manual loading in ChatGPT Work. A manual audit-and-fix test in Claude Opus 5.5 produced revised skill files, structural check results, and a sample walkthrough. Build and repair in Claude, direct GitHub loading in Claude, and automatic activation remain unverified.
 
 Contributions and reproducible issue reports are welcome. When reporting a failure, include the platform, task, expected outcome, actual outcome, and relevant evidence, excluding sensitive information.
 
