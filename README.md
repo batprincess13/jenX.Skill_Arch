@@ -31,7 +31,7 @@ The skill does not grant tool permissions, create automatic event hooks, or inde
 
 ## Validation status
 
-Entry metadata and local Markdown links have been checked. Behavioral validation is pending.
+Entry metadata and local Markdown links have been checked. Representative build, repair, and audit-and-fix cases using synthetic inputs have been exercised with manual loading in ChatGPT Work. Claude and automatic activation remain unverified.
 
 Contributions and reproducible issue reports are welcome. When reporting a failure, include the platform, task, expected outcome, actual outcome, and relevant evidence, excluding sensitive information.
 

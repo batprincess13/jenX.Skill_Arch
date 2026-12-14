@@ -75,10 +75,13 @@ Before release perform these checks, record evidence, correct failures, and rete
 - Source conflict or unsafe assumption → verify; block only dependent conclusion/action.
 - No obvious tool access → check available capability and alternate supported path; if genuinely blocked, accurately delimit status.
 - Failed write/test → repair and verify; do not report completion.
+- User limits work to the current session → run permitted checks in that session and record auditor activation as unverified.
 - Casual mention of `#skill archi` → no activation; explicit directive containing it → activate.
 - Multiple Skills active → maintain explicit authority, resolve material user-controlled conflict rather than silently selecting.
 
-**Auditor activation**. Start a separate session without access to the design conversation or its memory. Give the auditor only the skill's entry point, declared dependencies, and task inputs. Check whether the auditor finds the governing instructions and sources, uses the relevant context, identifies the current state, delivers the required outputs, runs the appropriate checks, and identifies where to resume. Include a missing-input case and a failed-check case when relevant. Record what happened, repair structural defects, and retest before release. Count any walkthrough in the original session as a simulation. If a separate session is unavailable, record the candidate as unverified.
+**Auditor activation**. Check that the user has authorized a separate session and the sharing of its required inputs before opening it or delegating the test. If authorization or a separate session is unavailable, finish permitted checks and record auditor activation as unverified.
+
+In an authorized separate session, give the auditor only the skill's entry point, declared dependencies, and task inputs. Exclude the design conversation and its memory. Check whether the auditor finds the governing instructions and sources, uses the relevant context, identifies the current state, delivers the required outputs, runs the appropriate checks, and identifies where to resume. Include a missing-input case and a failed-check case when relevant. Record what happened, repair structural defects, and retest before release. Count any walkthrough in the original session as a simulation.
 
 **Live tests**: run target-Skill tasks in an actual supported environment when available and authorized, capture observed outcomes and limitations. Do not claim these ran when only static and scenario tests were done. Record which platform, model, and tool setup each live result covers. Mark other intended platforms as unverified until tested. Reassess controls when changes in model or platform behavior affect a verified assumption.
 
