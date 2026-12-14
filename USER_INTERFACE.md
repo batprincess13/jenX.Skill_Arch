@@ -22,6 +22,7 @@ An effective question must pass **all** tests: relevant to governing objective; 
 | Required fact exists in authorized source | Retrieve and verify; no user question |
 | Optional or irrelevant fact missing | Ignore unless relevant to acceptance criteria |
 | Low-impact implementation choice | Select simplest sufficient option and test; no user delegation |
+| Auditor activation is due and within the authorized scope | Tell the user the auditor is starting and continue with the test |
 | Documented, authorized default applies | Use it, disclose when materially consequential |
 | Material input missing with no permissible default | Ask one targeted question explaining what decision it determines; block dependent action only |
 | User asks for change that constitutes a different Skill objective | Explain distinction and treat as new Skill request, not a silent revision |

@@ -79,7 +79,7 @@ Before release perform these checks, record evidence, correct failures, and rete
 - Casual mention of `#skill archi` → no activation; explicit directive containing it → activate.
 - Multiple Skills active → maintain explicit authority, resolve material user-controlled conflict rather than silently selecting.
 
-**Auditor activation**. Check that the user has authorized a separate session and the sharing of its required inputs before opening it or delegating the test. If authorization or a separate session is unavailable, finish permitted checks and record auditor activation as unverified.
+**Auditor activation**. When independent validation is due, start a separate auditor session automatically within the authorized task scope. Notify the user when it starts and continue without waiting for a separate command or approval. Honor explicit limits on sessions or delegation. If the test needs access, tools, or data sharing beyond the authorized scope, request only that additional permission. If the session is unavailable or outside the authorized scope, finish permitted checks and record auditor activation as unverified.
 
 In an authorized separate session, give the auditor only the skill's entry point, declared dependencies, and task inputs. Exclude the design conversation and its memory. Check whether the auditor finds the governing instructions and sources, uses the relevant context, identifies the current state, delivers the required outputs, runs the appropriate checks, and identifies where to resume. Include a missing-input case and a failed-check case when relevant. Record what happened, repair structural defects, and retest before release. Count any walkthrough in the original session as a simulation.
 

@@ -11,7 +11,7 @@ Skill Architect helps you build and maintain reusable AI skills from the first i
 - **Repair an existing skill.** Diagnose a known problem, fix the cause, and retest the affected behavior.
 - **Audit and fix an existing skill.** Review the skill against its intended purpose, find gaps or conflicts, and apply and verify fixes within the scope you authorize.
 
-**Auditor activation** tests a skill in a separate conversation. The auditor receives the skill’s entry point, the files it references, and a realistic task to see whether the instructions stand on their own.
+**Auditor activation** starts a separate test conversation automatically when the check is due and notifies you. The auditor receives the skill’s entry point, the files it references, and a realistic task to see whether the instructions stand on their own.
 
 ## Three-file architecture
 
