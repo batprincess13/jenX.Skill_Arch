@@ -2,36 +2,39 @@
 
 **Author:** JenX  
 **Status:** v2.0.0 (released 2026-12-17)  
-**License:** MIT
+**License:** [MIT](LICENSE)
 
-Standardize skill design, construction, testing and maintenance for efficient, effective and independent execution.
+Builds, repairs, audits and maintains AI skills, with an independent audit and human acceptance before any new or revised skill is released.
 
-## Structure
+## Files
 
-- [SKILL.md](SKILL.md) — activation and routing.
-- [OPERATING_MANUAL.md](OPERATING_MANUAL.md) — design and acceptance workflow.
-- [USER_INTERFACE.md](USER_INTERFACE.md) — interaction and approvals.
-- [INDEPENDENT_AUDITOR.md](INDEPENDENT_AUDITOR.md) — reusable auditor invoked in a fresh conversation.
-- [TEST_CASES.md](TEST_CASES.md) — retained scenario test cases.
-- [tools/validate_skill.py](tools/validate_skill.py) — read-only Python structural checks.
+- [SKILL.md](SKILL.md) — entry point: activation and routing.
+- [OPERATING_MANUAL.md](OPERATING_MANUAL.md) — modes, design method, audit and release workflow.
+- [USER_INTERFACE.md](USER_INTERFACE.md) — questions, approvals and communication.
+- [INDEPENDENT_AUDITOR.md](INDEPENDENT_AUDITOR.md) — auditor instructions, run in a separate conversation.
+- [TEST_CASES.md](TEST_CASES.md) — retained test cases.
+- [tools/validate_skill.py](tools/validate_skill.py) — read-only structural validator (Python 3, standard library).
 - [tests/test_validate_skill.py](tests/test_validate_skill.py) — validator unit tests.
 
-Generated skills use the three core files and do not depend on Skill Architect or its auditor during execution.
+## Use
 
-## Usage
+Place the files together where your AI assistant can read them, or install them with your platform's skill support. Activate explicitly with `#skill archi`, `#skill_archi` or `//skill architect`, followed by the task:
 
-For normal use, load the accepted version's entry file and dependencies using your AI platform's supported method, or place its files together in an accessible workspace. Load staged candidates only for authorized tests and audit. Invoke `#skill archi`, `#skill_archi` or `//skill architect` with the requested task.
+```text
+//skill architect Design a reusable skill for reviewing monthly operational reports.
+```
 
-Follow the [Operating Manual](OPERATING_MANUAL.md), section 4, for staging, independent audit, human acceptance and release. Use the prepared audit handoff to return findings to the original design conversation.
+Activation by trigger phrase is an instruction to the model, not something the platform enforces.
 
-With Python 3 available, run the structural check:
+## Validate
+
 ```sh
 python3 -B tools/validate_skill.py /path/to/skill
+python3 -B -m unittest discover -s tests
 ```
-Use `python` instead if that is your installed Python 3 command. The validator is standard-library only. Its output lists what it checks and does not check; the auditor and human review cover the rest. No paid API or automatic chat launcher is required.
 
-## Validation status
+Use `python` if that is your Python 3 command. The validator prints what it checks and what it does not.
 
-Prior beta versions were manually exercised with representative scenarios in ChatGPT and an audit-and-fix example in Claude. The revised validator has [automated tests](tests/test_validate_skill.py) (`python3 -B -m unittest discover -s tests`). Fresh-conversation handoffs and end-to-end results on supported AI platforms require live verification; do not infer automatic activation, platform installation or model compliance from these files.
+## Report issues
 
-Report reproducible failures with the platform, task, expected result and observed evidence, excluding sensitive information.
+Include the platform and model, the task, the expected and actual results, and the evidence. Leave out sensitive information.
