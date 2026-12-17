@@ -1,7 +1,7 @@
 # Skill Architect
 
 **Author:** JenX  
-**Status:** v2 beta  
+**Status:** v2.0.0 (released 2026-12-17)  
 **License:** MIT
 
 Standardize skill design, construction, testing and maintenance for efficient, effective and independent execution.
