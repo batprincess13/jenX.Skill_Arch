@@ -1,40 +1,37 @@
 # Skill Architect
 
-**Author:** Jenny Delumen-Buenaobra  
-**Status:** v2 beta
-
+**Author:** JenX  
+**Status:** v2 beta  
 **License:** MIT
 
-Skill Architect helps you build and maintain reusable AI skills from the first idea through testing and delivery.
+Standardize skill design, construction, testing and maintenance for efficient, effective and independent execution.
 
-- **Build from scratch.** Define what the skill must deliver, write its instructions, and test them.
-- **Repair an existing skill.** Diagnose a known problem, fix the cause, and retest the affected behavior.
-- **Audit and fix an existing skill.** Review the skill against its intended purpose, find gaps or conflicts, and apply and verify fixes within the scope you authorize.
+## Structure
 
-**Auditor activation** starts a separate test conversation automatically when the check is due and notifies you. The auditor receives the skill’s entry point, the files it references, and a realistic task to see whether the instructions stand on their own.
+- [SKILL.md](SKILL.md) — activation and routing.
+- [OPERATING_MANUAL.md](OPERATING_MANUAL.md) — design and acceptance workflow.
+- [USER_INTERFACE.md](USER_INTERFACE.md) — interaction and approvals.
+- [INDEPENDENT_AUDITOR.md](INDEPENDENT_AUDITOR.md) — reusable auditor invoked in a fresh conversation.
+- [TEST_CASES.md](TEST_CASES.md) — retained scenario test cases.
+- [tools/validate_skill.py](tools/validate_skill.py) — read-only Python structural checks.
+- [tests/test_validate_skill.py](tests/test_validate_skill.py) — validator unit tests.
 
-## Three-file architecture
-
-Skill Architect separates routing, execution and verification, and user interaction. A simple skill can cover all three responsibilities in one file.
-
-- [SKILL.md](SKILL.md) — entry point, activation, routing, and completion requirements.
-- [OPERATING_MANUAL.md](OPERATING_MANUAL.md) — functional design and validation specification.
-- [USER_INTERFACE.md](USER_INTERFACE.md) — user interaction and authorization rules.
+Generated skills use the three core files and do not depend on Skill Architect or its auditor during execution.
 
 ## Usage
 
-Skill Architect is designed for AI assistants that can read its instructions and use the tools a task requires. Place these three files together in a workspace accessible to your assistant. In a platform with compatible skill support, follow that platform’s skill installation procedure; otherwise, direct the assistant to read `SKILL.md` and its declared dependencies. Invoke the skill explicitly with `#skill archi`, `#skill_archi`, or `//skill architect`, followed by the requested build, repair, audit, revision, or testing task.
+For normal use, load the accepted version's entry file and dependencies using your AI platform's supported method, or place its files together in an accessible workspace. Load staged candidates only for authorized tests and audit. Invoke `#skill archi`, `#skill_archi` or `//skill architect` with the requested task.
 
-Example: `//skill architect Design a reusable skill for reviewing monthly operational reports.`
+Follow the [Operating Manual](OPERATING_MANUAL.md), section 4, for staging, independent audit, human acceptance and release. Use the prepared audit handoff to return findings to the original design conversation.
 
-The skill does not grant tool permissions, create automatic event hooks, or independently enforce model compliance. Actual execution depends on the host platform, authorized tools, and available evidence. No external architecture or validator is required.
+With Python 3 available, run the structural check:
+```sh
+python3 -B tools/validate_skill.py /path/to/skill
+```
+Use `python` instead if that is your installed Python 3 command. The validator is standard-library only. Its output lists what it checks and does not check; the auditor and human review cover the rest. No paid API or automatic chat launcher is required.
 
 ## Validation status
 
-Entry metadata and local Markdown links have been checked. Representative build, repair, and audit-and-fix cases using synthetic inputs have been exercised with manual loading in ChatGPT Work. A manual audit-and-fix test in Claude Opus 5.5 produced revised skill files, structural check results, and a sample walkthrough. Build and repair in Claude, direct GitHub loading in Claude, and automatic activation remain unverified.
+Prior beta versions were manually exercised with representative scenarios in ChatGPT and an audit-and-fix example in Claude. The revised validator has [automated tests](tests/test_validate_skill.py) (`python3 -B -m unittest discover -s tests`). Fresh-conversation handoffs and end-to-end results on supported AI platforms require live verification; do not infer automatic activation, platform installation or model compliance from these files.
 
-Contributions and reproducible issue reports are welcome. When reporting a failure, include the platform, task, expected outcome, actual outcome, and relevant evidence, excluding sensitive information.
-
-## Credits
-
-Jenx originally built and saved Skill Architect as a custom skill in her ChatGPT Library. Later enhancements were influenced by [Don’t Build Agents, Build Skills Instead](https://ai.engineer/talks/CEvIs9y1uog-agent-skills), a talk by Anthropic engineers Barry Zhang and Mahesh Murag, and by Jake Van Clief’s ICM Architect.
+Report reproducible failures with the platform, task, expected result and observed evidence, excluding sensitive information.

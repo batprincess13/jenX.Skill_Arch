@@ -1,89 +1,63 @@
 # Skill Architect — Operating Manual
 
-## 1. Objective and success standard
-Build and maintain Skills that reliably fulfill **their own fixed intended objectives** through relevant evidence, correct methods, completed authorized actions, and verified outcomes. Design for the AI assistants and tools the skill is intended to run with. Use documented capabilities and observed behavior to address failure patterns, and use supported alternatives when needed. Do not optimize for document length, number of rules, quick responses, or superficial task closure.
+## 1. Objective and scope
 
-A successful Skill is accurate, executable, minimally ambiguous, context-efficient, and demonstrably capable of reaching its specified output under supported conditions. Skill Architect covers the full lifecycle from requirements to maintenance and delivery. Choose the starting point based on the request.
+Standardize skill design, construction, testing and maintenance for efficient, effective and independent execution. Skill Architect builds, repairs, audits and maintains skills; it does not own their operational execution.
 
-- **Build from scratch.** Establish the purpose, intended results, inputs, and boundaries. Write the complete skill and test it against representative tasks.
-- **Repair an existing skill.** Start with the reported failure. Diagnose its cause, fix it within scope, and retest the affected behavior.
-- **Audit and fix an existing skill.** Review the governing files and their dependencies against the intended purpose. Identify gaps, conflicts, and unsupported claims, then correct identified issues where authorized and verify the result.
+Select the requested mode at intake:
+- **Build:** start with approved requirements; design and stage a new skill.
+- **Repair:** start with failure evidence and the authoritative existing skill; diagnose and stage the correction.
+- **Audit:** take the authoritative skill, approved requirements, dependencies and available test evidence; inspect and run applicable checks in section 4; deliver findings with requirement, evidence and verdict; check every applicable requirement is accounted for and unverified findings labeled. Revise only when fixes are authorized.
+- **Maintenance:** take the accepted version, existing tests, requested update and current dependency/platform evidence. Compare against approved behavior, rerun relevant checks and identify changed sources, broken routing, obsolete tool capabilities or failed tests as drift. Report verified status or stage an authorized correction and regression-test changed and preserved behavior. Verify changing external facts before finding drift.
 
-## 2. Three-file architecture
+A build or any actual revision enters the acceptance workflow in section 4. A review-only audit, maintenance check or other no-change task ends with a verified findings/status report, without staging or releasing a new version.
 
-Use three files by default. `SKILL.md` handles entry and routing. `OPERATING_MANUAL.md` defines the required results, how to do the work, and how to verify it. `USER_INTERFACE.md` defines how to ask for missing information, seek approval, and communicate results.
+For existing skills, preserve the objective, triggers, approved functionality, inputs, outputs, permissions and unaffected behavior. A changed purpose is a new skill. Evaluate every change against the complete architecture and downstream dependencies.
 
-For a simple skill, keep these three responsibilities in one `SKILL.md` if each stays clear. Preserve each file's existing responsibilities and interfaces unless an authorized change demonstrably improves them. For repeatable work with several stages, document what each stage needs, produces, and must check. Add supporting files or tools where needed. For concurrent, event-driven, or enforced workflows, use a runtime that supports those requirements.
+## 2. Architecture
 
-Keep entry instructions concise and stable. Give each component one responsibility, put each governing instruction or fact in one file, and link to it from other files as needed. Keep reusable rules, schemas, and templates separate from the inputs, outputs, and evidence for a specific run. Use a sequence, records, linked reference material, a context map, or a system map when helpful. Create folders only when the skill uses them. Keep one canonical set of instructions and use a lightweight entry point for each platform where needed. Verify how the intended assistant can read the files and use the tools the task requires. Document platform-specific steps in the relevant entry point or adapter. Keep links resolvable and declare any necessary exception. Prefer local, relative paths in portable workspaces; use verified identifiers for Library or connector sources. Do not migrate or restructure existing files without checking dependents, collisions, backups and authorization; verify content parity before removing originals.
+Use three core files for new skills; link directly from the entry file to both manuals:
+- `SKILL.md`: concise activation and routing.
+- `OPERATING_MANUAL.md`: functional requirements, method, execution and checks.
+- `USER_INTERFACE.md`: questions, approvals and communication derived from the functional requirements.
 
-Choose folder names and context sizes according to the target skill’s objective and actual capabilities.
+An existing authorized single-file skill may retain its structure when all three responsibilities are clear. Do not restructure an existing skill without checking dependencies, collisions, backups and authorization; verify content parity before removing originals.
 
-## 3. Inputs and authority
-Required input facts for design: (a) target Skill's intended objective (retrieved from its authoritative file for an existing Skill, or established by the user for new work); (b) intended output and acceptance conditions; (c) important inputs and data sources; (d) operational permissions and boundaries; (e) evidence of existing behavior and defects when correcting failures; (f) actual accessible tools/environment and destination.
+One responsibility per component; one canonical home per rule or fact; link rather than duplicate, because duplicated rules drift apart and leave the executing model unsure which copy to follow. Separate stable references/templates from run inputs, outputs and evidence. Each consequential stage states its job, exact inputs, method, output and acceptance check. Load only relevant context; add folders, files, adapters or tools only when required by the work. Prefer portable relative references; use verified IDs for external sources. Establish a supported runtime if enforcement, events or concurrency are required.
 
-Each item is not necessarily a user question. Acquire in this order: current conversation decisions → authoritative target files and accessible sources → documented platform/tool capability → explicitly permitted defaults → targeted user question if genuinely necessary. Classify each input as `required`, `conditional`, `optional`, `derived`, or `irrelevant`; record where it comes from and how it affects output. Never invent material facts, permissions, assumptions, or success evidence.
+Keep the auditor and structural validator in Skill Architect, not in generated skills. Generated skills retain their own task-specific execution checks and do not depend on Skill Architect at runtime. Maintain a small `TEST_CASES.md` beside the three core files (or an existing equivalent): each case has an ID, task/input or fixture, expected result and observable pass criterion; cover representative success, missing input, failure and protected behavior as applicable. Link it from the operating manual (entry file for an approved single-file skill); load only for testing or maintenance.
 
-For existing Skills, **the goal is invariant**. Calibrate architecture, inputs, methods, prompts, tests, and interactions without changing purpose or protected functionality. If asked for a different goal, distinguish it as a new Skill. A general request to improve a Skill authorizes intent-preserving repairs within scope, not unrelated external actions, unsafe changes, or silent changes of objective.
+## 3. Design workflow
 
-## 4. Design and execution algorithm
+1. **Establish requirements.** Record objective, outputs and acceptance criteria, inputs/sources, permissions, intended environments, destination, approved decisions and exclusions. For a repair, obtain actual failure evidence. Read the authoritative target files and affected dependencies. Resolve material unknowns using the User Interface; never invent facts or authority.
+2. **Diagnose before changing.** Distinguish missing, ambiguous or conflicting instructions from retrieval/activation failure, unavailable tools, missing inputs, execution noncompliance and absent verification. If a correct rule exists, investigate the failure pathway rather than repeat it.
+3. **Design in dependency order.** Define output and done state; inputs with sources, permitted defaults and blocking conditions; simplest valid method; actual tools/actions, permissions and recovery; verification and regression checks; then user interaction. Prefer explicit condition/action rules where error-prone. Use documented capabilities and observed behavior; do not invent integrations or treat instructions alone as enforcement.
+4. **Build or revise.** Create complete linked candidate components, including proposed changes to affected references, registry/directory entries or platform adapters. Preserve approved behavior; do not apply changes to active routing or installation before acceptance (section 4). For persistent work, retain a concise run record with requirements, decisions, exact versions, stage, evidence, verdicts, blockers and next action; verify it against actual artifacts before resuming.
+5. **Precheck.** Run the structural validator described in the [Independent Auditor](INDEPENDENT_AUDITOR.md) and inspect metadata, dependencies, cross-file coherence, redundancy and trigger behavior. Run the target skill’s retained cases; create/update them when requirements change. For Skill Architect, use its [test cases](TEST_CASES.md). Correct defects and rerun relevant checks. Prefer actual runs, keeping their outputs; label any simulated case and why it was not run.
 
-### A. Understand the whole objective
-Extract objective, deliverables, accepted prior decisions, required outputs, protected state, and explicit exclusions before choosing a method. Recheck these at every major design choice, correction, and final validation. Changes affect only named dimensions unless the evidence demonstrates necessary dependencies.
+For generated skills, define the evidence, responsible checker and failure action at each consequential boundary. Use code for measurable conditions and human/model judgment where appropriate. A mandatory check must record pass, fail with reason, or unverified with missing evidence; dependent work stops on fail or unverified. A correction invalidates affected checks. Verify actual writes, deployments and installations separately. Try supported alternatives before reporting a capability blocker.
 
-### B. Diagnose before adding rules
-For revision/failure, distinguish: absent instruction; ambiguous instruction; conflicting instruction; failed retrieval/activation; missing data; unsupported tool; actual execution noncompliance; absent verification. If the correct instruction already exists, investigate the failure pathway rather than duplicating wording. Do not treat plausible causes as confirmed.
+## 4. Independent audit and acceptance
 
-### C. Define how the skill will run
-Define in this dependency order:
-1. **Output:** required form/content, acceptance tests, constraints, and verifiable done state.
-2. **Inputs:** for each output requirement, required evidence, source, permissible default, confidence/approval rule, and blocking dependency.
-3. **Method:** choose the simplest technically adequate procedure conditioned on actual inputs; prohibit substituting generic methods when a domain method is specified.
-4. **Execution:** actual tool/action steps, authority requirements, retries/alternatives, and recovery behavior; distinguish plan, draft, write, deployment, and live observation.
-5. **Verification:** measurable/content checks, failure repair, regression tests, and completion reporting.
-6. **User interaction:** derive the relevant questions, assumptions, negotiables, exclusions, and blockers in `USER_INTERFACE.md` from steps 1–5.
+Every build or revision requires independent audit and human acceptance before release.
 
-Prefer explicit condition → action rules where decisions are error-prone. Use narrative for concepts that genuinely need it. Do not turn every principle into a gate or repeat the same rule in different words within one file. Keep cross-file authority one-way: `SKILL.md` routes; Operating Manual defines functional requirements; UI carries them into interaction. Contradictions require correction before release.
+1. Save a candidate snapshot in an authorized accessible staging location separate from the live or accepted version. Keep active triggers, registry/directory routing, installation and production entry points unchanged, so users keep the accepted version until the candidate passes. The candidate may be loaded explicitly for authorized tests and audit only. Record its exact version, approved requirements and representative test inputs. Prepare a clean copy of the candidate files; exclude repository history, commit messages, design notes, and previous audit evidence, so the auditor judges only what the skill itself says, as a future user or model would. Run the [structural validator](tools/validate_skill.py) on the extracted candidate root and record its **Snapshot SHA-256** as the version fingerprint, not the ZIP file hash; the fingerprint proves the audit and acceptance refer to exactly these files, while a ZIP hash changes with packaging even when the files do not. A fingerprint mismatch or inability to verify it blocks the audit. Set status **Pending Independent Audit**.
+2. Use the handoff in [Independent Auditor](INDEPENDENT_AUDITOR.md). Prompt the user to open a fresh conversation outside the design context, with relevant memory/project history unavailable, and paste the prepared handoff. Do not launch a conversation automatically or claim memory was erased.
+3. Wait for the auditor's return report in the original design conversation. Verify the report matches the candidate version. The auditor evaluates; Skill Architect alone owns corrections.
+4. For rejection or partial acceptance, retain approved results/requirements, diagnose and repair the disputed or failed items, check for regression, create a new snapshot and handoff, and repeat the fresh audit. Do not give the fresh auditor previous findings or design rationale. If the user disputes a finding, resolve it against evidence and approved requirements; do not waive mandatory failures.
+5. Require the acceptance checks below to pass and explicit human acceptance of that exact version. Missing mandatory evidence or unresolved mandatory failures leave the candidate pending. A same-session walkthrough does not substitute for the separate audit.
+6. With release authorization, finalize the accepted candidate at its destination, verify its files match the approved snapshot, then apply and verify authorized routing, registry/directory and installation changes as applicable. Confirm the intended entry point resolves to the accepted version. Report completion only after required release actions are verified.
 
-### D. Choose feasible mechanism, not an imagined capability
-Inspect available tools, connectors, files, environment, and permissions before declaring an action impossible. Prefer the simplest **valid** route, not the route that ends the task fastest. When a capability is genuinely absent, try supported alternatives, complete what can be done, and communicate only the remaining blocker. Never bypass safety, permissions, or higher-priority policy. For current model behavior, distinguish documented constraints, observed failures, and untested hypotheses; add a workaround only when its expected reliability benefit exceeds added complexity.
+### Required acceptance checks
 
-### E. Create and maintain
-Create the selected complete and internally linked components. For an existing Skill, compare original and revised objective, triggers, data assumptions, required outputs, critical procedures, side effects, and tool use. Preserve unaffected content and update all dependent instructions. Treat Library source files as authoritative if the user uses Library for that Skill; use the established Library routing/registry/directory procedure for authorized saves. Do not claim installing or activating a Plugin merely because files were saved.
+- **Structure:** core presence/routing (or approved legacy exception), readable files, valid YAML and applicable platform metadata rules, declared dependencies, and instruction coherence. Run the portable checker; manually verify unsupported formats and resolve warnings affecting required checks.
+- **Scenarios:** run the candidate's retained test cases on a named platform/model setup and keep each actual output as evidence, checked against the case's observable pass criterion; a simulated pass shows only that the instructions appear to cover a case, not that the skill behaves that way. Simulate only cases that cannot be run safely or with available access; label them simulated and state why. Record results and regressions in the run record. Missing applicable test evidence blocks acceptance.
+- **Independent audit:** a separate review of the exact clean snapshot, with findings and an isolation record. Isolation exists so prior knowledge of the design or earlier findings cannot shape the results. The auditor discloses any prior skill or design information that reached its context; isolation is confirmed when none did or it was immaterial to the audit's purpose. When in doubt the human decides. If the review is missing, the audit remains pending; exposure the human judges material blocks the audit, and the candidate stays pending until a fresh audit.
+- **Live testing:** required when approved requirements depend on actual runtime behavior or to substantiate a claimed capability. Identify required live tests before staging. Otherwise run when supported and authorized, and disclose untested environments without blocking design acceptance. Never claim runtime reliability from simulation.
+- **Human acceptance and release:** explicit acceptance of the exact candidate; verify authorized release and entry-point routing afterward.
 
-## 5. Inputs, progress records, and verification
-For each consequential stage, specify its single job, required working inputs, stable references, excluded irrelevant context, output and acceptance check. Identify exact source paths or IDs and any dependencies. Load only relevant material, but never omit governing constraints or required authorization. If a prerequisite is missing, stop only the dependent work and retrieve or escalate; do not invent inputs. Keep context small enough to inspect; split a stage only when justified. Use approved templates for repeatable units.
+An audit does not grant permissions. Verify current target-platform constraints before design rather than impose a single platform's limits on every skill.
 
-For work that must survive interruptions or handoffs, persist the governing objective, approved decisions, source versions, current stage, evidence of completed actions, check verdicts, unresolved issues and next executable step in a designated run record. Separate this record from stable instructions. Verify recorded state against actual artifacts/tools before resuming; do not repeat verified work without a material reason. Generate indexes mechanically when feasible; otherwise maintain and verify the index explicitly.
+## 5. Completion
 
-At each consequential boundary define a concrete check, responsible checker, evidence required and failure handling. Prefer deterministic checks for measurable conditions; use human or independent model assessment for judgment. A check must report pass, fail with reason, or unverified/blocked with missing evidence. Bind verdicts to the actual output and requirement version; corrections invalidate affected verdicts and require retest. Do not progress dependent work after a failed or unverified mandatory check. Where actual enforcement or independence is required, establish a supported runtime boundary and demonstrate that bypass is prevented; an instruction alone is not enforcement. A separate validator may be integrated only once its relevant capability is verified; no unimplemented validator or reliability mechanism is a required dependency.
-
-Preserve the objective, verify inputs, complete authorized actions, and carry corrections through to verified results. Build these requirements into the target skill's instructions and checks. Existing skills retain their approved controls until separately revised.
-
-## 6. Validation and regression tests
-Before release perform these checks, record evidence, correct failures, and retest:
-
-**Static structure**: selected components present and readable; `SKILL.md` has valid YAML `name`/`description` and valid sibling links; the intended explicit trigger policy is correct; no invented native installation claim; the operating and interaction instructions agree; no rule contradicts higher-priority instructions; files have no unnecessary repeated procedures.
-
-**Scenario checks** (simulate decisions against the instructions; do not pretend this is live behavioral proof):
-- New Skill with complete requirements → build the selected components and defined tests, no questions.
-- New Skill with one material missing input → retrieve existing context, ask only for that missing decision, continue independent work.
-- Legacy Skill revision → preserve original objective/working functionality, make complete aligned revisions, test regressions.
-- Audit with authorized fixes → review the full requested scope, apply fixes for supported findings, and retest the affected behavior.
-- Correct rule exists but observed behavior failed → diagnose activation/retrieval/conflict/compliance, not automatically add rule.
-- User proposes a helpful extra feature outside scope → exclude unless separately authorized.
-- Source conflict or unsafe assumption → verify; block only dependent conclusion/action.
-- No obvious tool access → check available capability and alternate supported path; if genuinely blocked, accurately delimit status.
-- Failed write/test → repair and verify; do not report completion.
-- User limits work to the current session → run permitted checks in that session and record auditor activation as unverified.
-- Casual mention of `#skill archi` → no activation; explicit directive containing it → activate.
-- Multiple Skills active → maintain explicit authority, resolve material user-controlled conflict rather than silently selecting.
-
-**Auditor activation**. When independent validation is due, start a separate auditor session automatically within the authorized task scope. Notify the user when it starts and continue without waiting for a separate command or approval. Honor explicit limits on sessions or delegation. If the test needs access, tools, or data sharing beyond the authorized scope, request only that additional permission. If the session is unavailable or outside the authorized scope, finish permitted checks and record auditor activation as unverified.
-
-In an authorized separate session, give the auditor only the skill's entry point, declared dependencies, and task inputs. Exclude the design conversation and its memory. Check whether the auditor finds the governing instructions and sources, uses the relevant context, identifies the current state, delivers the required outputs, runs the appropriate checks, and identifies where to resume. Include a missing-input case and a failed-check case when relevant. Record what happened, repair structural defects, and retest before release. Count any walkthrough in the original session as a simulation.
-
-**Live tests**: run target-Skill tasks in an actual supported environment when available and authorized, capture observed outcomes and limitations. Do not claim these ran when only static and scenario tests were done. Record which platform, model, and tool setup each live result covers. Mark other intended platforms as unverified until tested. Reassess controls when changes in model or platform behavior affect a verified assumption.
-
-## 7. Completion and deliverable report
-Release only after the applicable static and scenario checks and auditor activation have passed and authorized file operations have been verified. Mark checks that could not run as untested. Limit reliability claims to observed evidence. In the handoff, report the objective, files and their locations, observed check results, material blockers, and pending deployment or installation if relevant.
+Apply the completion conditions of the selected mode (sections 1 and 4). For genuine blockers, finish independent work and report precisely what remains. Report objective, files and locations, actual checks/results, acceptance status and any unverified deployment or behavior. Do not label a candidate as a finished skill.
